@@ -1,4 +1,4 @@
-FROM node:20-alpine
+FROM node:22-alpine
 
 WORKDIR /app
 
@@ -8,6 +8,8 @@ RUN npm install
 
 COPY . .
 
-EXPOSE 3000
+#Vite uses 5173 by default (change to 3000 for Create React App)
+EXPOSE 5173
 
-CMD ["node","server.js"]
+#'-- --host' is required so Docker exposes the vite server outside the container
+CMD ["npm","run","dev,","--","--host"]
